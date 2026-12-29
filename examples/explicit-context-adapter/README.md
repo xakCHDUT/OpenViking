@@ -28,6 +28,10 @@ python -m unittest test_guards.py -v
 
 For local-only models, use the OpenViking [configuration guide](https://docs.openviking.ai/en/reference/config/server). In the tested setup, the local embedder was BGE-small-zh-v1.5 GGUF (512 dimensions), and Qwen3-0.6B Q4_K_M served on 127.0.0.1:1934 as the configured text model. No paid API was used. The current server still requires a valid VLM configuration at startup, even when only vectors are requested. This example does not enable semantic summaries or automatic memory extraction.
 
+## Reproducible local bootstrap
+
+For Linux x86_64 with Python 3.13 and uv installed, `bash bootstrap-local.sh` provisions the pinned OpenViking/SDK and CPU runtime, downloads only the two named GGUF files, validates SHA-256 and keeps existing configuration files intact. It starts no service and imports no user files. This recovery procedure was executed from an empty workspace and verified with a synthetic retrieval afterward.
+
 ## Optional on-demand launcher
 
 The included launcher is suitable for the isolated local configuration using the following layout: `.venv/bin/openviking-server`, `.venv/bin/python`, models/Qwen3-0.6B-Q4_K_M.gguf, home/.openviking/ov.conf, home/.openviking/ovcli.conf, and models/bge-small-zh-v1.5-f16.gguf. Configure absolute model/storage paths and bind both services to localhost. Set memory extraction and ingest disabled; no external service credentials. Use the official setup docs to provision models, including `llama-cpp-python[server]` for the optional local text model.
