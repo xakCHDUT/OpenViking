@@ -1,0 +1,11 @@
+.venv/
+models/
+home/
+data/
+approved-inbox/
+context-index.json
+context-index.tmp
+contextctl.lock
+*.log
+*-health.json
+__pycache__/
