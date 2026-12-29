@@ -1,0 +1,9 @@
+#!/bin/bash
+set -euo pipefail
+root="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+p="$root/.venv/bin/python"
+"$p" "$root/context_tool.py" --validate "$@"
+# A single per-instance lock prevents overlapping local servers and registry writes.
+exec 9>"$root/contextctl.lock"
+if ! flock -n 9; then echo '{"ok":false,"error":"OpenViking context adapter busy"}'; exit 2; fi
+"$root/run-local.sh" "$p" "$root/context_tool.py" "$@"
